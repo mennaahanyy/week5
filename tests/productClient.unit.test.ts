@@ -21,12 +21,16 @@ describe("Product Client Unit Tests", () => {
       "Failed to fetch products. Status: 500"
     );
   });
-  it("should handle a network failure", async () => {
+  
+  it("should handle a network failure with meaningful information", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockRejectedValue(new TypeError("Failed to fetch"))
   );
 
-  await expect(getAllProducts()).rejects.toThrow("Failed to fetch");
+  await expect(getAllProducts()).rejects.toThrow(
+    "Network error while requesting https://dummyjson.com/products: Failed to fetch"
+  );
 });
+
 });
